@@ -3,13 +3,15 @@ import { createFileRoute, Outlet, Link } from "@tanstack/react-router";
 export const Route = createFileRoute("/dashboard")({ component: Dashboard });
 
 import {
-  ChartPieIcon,
-  ChartSplineIcon,
-  HashIcon,
+  ShieldBanIcon,
+  LayoutDashboardIcon,
   SettingsIcon,
   UsersIcon,
+  TableOfContentsIcon,
   DollarSignIcon,
-  MessageCircleCodeIcon,
+  HandCoinsIcon,
+  PointerIcon,
+  UserRoundPenIcon,
   QrCodeIcon,
   MailIcon,
 } from "lucide-react";
@@ -31,6 +33,8 @@ import {
 import { ModeToggle } from "@/components/mode-toggle";
 import ProfileDropdown from "@/components/dropdown-profile";
 import { Avatar, AvatarFallback, AvatarImage } from "@radix-ui/react-avatar";
+import { ChartAreaInteractive } from "@/components/chart-area-interactive";
+import Table from "@/routes/dashboard/table";
 
 function Dashboard() {
   return (
@@ -44,6 +48,11 @@ function Dashboard() {
                   <SidebarMenuItem>
                     <SidebarMenuButton asChild>
                       <a href="#">
+                        <img
+                          src="https://framerusercontent.com/images/dIbufrGN0147wAbDQhPOQQ9XAyQ.png?width=700&height=696&fit=contain"
+                          alt="gym logo"
+                          className="w-8 rounded-full"
+                        />
                         <span>Gym's name</span>
                       </a>
                     </SidebarMenuButton>
@@ -58,7 +67,7 @@ function Dashboard() {
                   <SidebarMenuItem>
                     <SidebarMenuButton asChild>
                       <Link to="/dashboard">
-                        <ChartSplineIcon />
+                        <LayoutDashboardIcon />
                         <span>Dash Board</span>
                       </Link>
                     </SidebarMenuButton>
@@ -67,7 +76,7 @@ function Dashboard() {
                     <SidebarMenuButton asChild>
                       <Link to="/dashboard/table">
                         <UsersIcon />
-                        <span>All Members</span>
+                        <span>Gym Members</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -75,8 +84,8 @@ function Dashboard() {
                   <SidebarMenuItem>
                     <SidebarMenuButton asChild>
                       <Link to="/dashboard/soondue">
-                        <ChartPieIcon />
-                        <span>Members due soon</span>
+                        <HandCoinsIcon />
+                        <span>Payment Due </span>
                       </Link>
                     </SidebarMenuButton>
                     <SidebarMenuBadge className="bg-primary/10 rounded-full">
@@ -86,8 +95,8 @@ function Dashboard() {
                   <SidebarMenuItem>
                     <SidebarMenuButton asChild>
                       <Link to="/dashboard/pastdue">
-                        <HashIcon />
-                        <span>Overdue payment</span>
+                        <ShieldBanIcon />
+                        <span>Payment Over Due</span>
                       </Link>
                     </SidebarMenuButton>
                     <SidebarMenuBadge className="bg-primary/10 rounded-full">
@@ -103,19 +112,9 @@ function Dashboard() {
                 <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton asChild>
-                      <Link to="/dashboard/account">
-                        <SettingsIcon />
-                        <span>MyAccount</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                </SidebarMenu>
-                <SidebarMenu>
-                  <SidebarMenuItem>
-                    <SidebarMenuButton asChild>
-                      <Link to="/">
+                      <Link to="/dashboard">
                         <DollarSignIcon />
-                        <span>Pricing Packages</span>
+                        <span>Pricing</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -123,9 +122,9 @@ function Dashboard() {
                 <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton asChild>
-                      <Link to="/">
-                        <MessageCircleCodeIcon />
-                        <span>Feedbacks</span>
+                      <Link to="/dashboard">
+                        <TableOfContentsIcon />
+                        <span>Content Management</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -143,9 +142,40 @@ function Dashboard() {
                 <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton asChild>
-                      <Link to="/">
+                      <Link to="/dashboard">
                         <MailIcon />
-                        <span>Message Broadcast</span>
+                        <span>Message</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild>
+                      <Link to="/dashboard">
+                        <PointerIcon />
+                        <span>Feedback</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild>
+                      <Link to="/dashboard/account">
+                        <UserRoundPenIcon />
+                        <span>MyAccount</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild>
+                      <Link to="/">
+                        <SettingsIcon />
+                        <span>System Config</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -175,10 +205,16 @@ function Dashboard() {
           </header>
 
           <main className="size-full flex-1 px-4 py-6 sm:px-6">
-            <Card className="h-250">
-              <CardContent className="h-full">
+            <Card className="h-full">
+              <CardContent className="h-full ">
                 <Outlet />
+                <div className="mx-auto w-full max-w-6xl mt-6 ">
+                  <ChartAreaInteractive />
+                </div>
               </CardContent>
+              <div className="container mx-auto py-10 w-full max-w-6xl">
+                <Table />
+              </div>
             </Card>
           </main>
           <footer className="bg-card h-10 border-t px-4 sm:px-6">
