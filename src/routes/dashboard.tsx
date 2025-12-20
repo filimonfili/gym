@@ -8,6 +8,11 @@ import {
   HashIcon,
   SettingsIcon,
   UsersIcon,
+  UserIcon,
+  DollarSignIcon,
+  MessageCircleCodeIcon,
+  QrCodeIcon,
+  MailIcon,
 } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
@@ -69,6 +74,14 @@ function Dashboard() {
                   </SidebarMenuItem>
                   <SidebarMenuItem>
                     <SidebarMenuButton asChild>
+                      <Link to="/dashboard/addmember">
+                        <UserIcon />
+                        <span>Add Member</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild>
                       <Link to="/dashboard/soondue">
                         <ChartPieIcon />
                         <span>Members due soon</span>
@@ -105,22 +118,68 @@ function Dashboard() {
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 </SidebarMenu>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild>
+                      <Link to="/">
+                        <DollarSignIcon />
+                        <span>Pricing Packages</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild>
+                      <Link to="/">
+                        <MessageCircleCodeIcon />
+                        <span>Feedbacks</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild>
+                      <Link to="/">
+                        <QrCodeIcon />
+                        <span>QR Management</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild>
+                      <Link to="/">
+                        <MailIcon />
+                        <span>Message Broadcast</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
               </SidebarGroupContent>
             </SidebarGroup>
           </SidebarContent>
         </Sidebar>
         <div className="flex flex-1 flex-col">
-          <header className="container bg-card sticky top-0 z-50 flex h-13.75 items-center  gap-8 border-b px-4 py-2 sm:px-6">
+          <header className="container bg-card sticky top-0 z-50 flex h-13.75 items-center gap-8 border-b px-4 py-2  sm:px-6">
             <SidebarTrigger className="[&_svg]:!size-5" />
             <ModeToggle />
-            <ProfileDropdown
-              trigger={
-                <Avatar className="w-8">
-                  <AvatarImage src="https://t4.ftcdn.net/jpg/14/20/16/07/360_F_1420160780_FUWXCiVa6I1RCoglVLURchS0DvHHWYrq.jpg" />
-                  <AvatarFallback>admin</AvatarFallback>
-                </Avatar>
-              }
-            />
+
+            <div className="ml-auto flex items-center shrink-0">
+              <ProfileDropdown
+                trigger={
+                  <Avatar className="inline-flex h-10 w-10 shrink-0 rounded-full overflow-hidden">
+                    <AvatarImage
+                      src="https://img.freepik.com/premium-photo/smiling-man-png-sticker-round-badge-transparent-background_53876-996829.jpg?semt=ais_hybrid&w=740&q=80"
+                      className="h-full w-full object-cover"
+                    />
+                    <AvatarFallback className="uppercase">AD</AvatarFallback>
+                  </Avatar>
+                }
+              />
+            </div>
           </header>
 
           <main className="size-full flex-1 px-4 py-6 sm:px-6">

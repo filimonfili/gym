@@ -19,9 +19,18 @@ export type Payment = {
   id: string;
   name: string;
   amount: number;
-  Payments: "safe" | "soon due" | "past due";
+  date: string;
   status: "blocked" | "active" | "soon blocked";
-  email: string;
+  phone: string;
+  membership:
+    | "daily"
+    | "weekly"
+    | "monthly"
+    | "quarterly"
+    | "semi_annual"
+    | "annual"
+    | "premium";
+  profileImage: string;
 };
 
 export const columns: ColumnDef<Payment>[] = [
@@ -56,26 +65,6 @@ export const columns: ColumnDef<Payment>[] = [
   },
 
   {
-    accessorKey: "Payments",
-    header: "Payments",
-    cell: ({ row }) => {
-      const status = row.getValue("Payments") as string;
-      const statusClasses =
-        status === "past due"
-          ? "bg-red-700 text-white"
-          : status === "soon due"
-            ? "bg-yellow-100 text-yellow-700"
-            : "bg-green-100 text-green-700";
-      return (
-        <div
-          className={`w-fit rounded-md px-2 py-1 text-sm font-medium ${statusClasses}`}
-        >
-          {status}
-        </div>
-      );
-    },
-  },
-  {
     accessorKey: "status",
     header: "status",
     cell: ({ row }) => {
@@ -97,16 +86,58 @@ export const columns: ColumnDef<Payment>[] = [
   },
 
   {
-    accessorKey: "email",
+    accessorKey: "phone",
     header: ({ column }) => {
       return (
         <Button
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Email
+          Phone Number
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
+      );
+    },
+  },
+  {
+    accessorKey: "membership",
+    header: "Membership",
+    cell: ({ row }) => {
+      const membership = row.getValue("membership") as string;
+
+      const membershipClasses =
+        membership === "premium"
+          ? "bg-purple-100 text-purple-700"
+          : membership === "annual"
+            ? "bg-blue-100 text-blue-700"
+            : membership === "monthly"
+              ? "bg-green-100 text-green-700"
+              : "bg-gray-100 text-gray-700";
+
+      return (
+        <div
+          className={`w-fit rounded-md px-2 py-1 text-xs font-medium capitalize ${membershipClasses}`}
+        >
+          {membership.replace("_", " ")}
+        </div>
+      );
+    },
+  },
+
+  {
+    accessorKey: "profileImage",
+    header: "Profile",
+    cell: ({ row }) => {
+      const image = row.getValue("profileImage") as string;
+
+      return (
+        <div className="flex items-center gap-2">
+          <img
+            src={image}
+            alt="Profile"
+            className="h-10 w-10 rounded-full object-cover border"
+          />
+        </div>
       );
     },
   },
@@ -117,12 +148,38 @@ export const columns: ColumnDef<Payment>[] = [
       const amount = parseFloat(row.getValue("amount"));
       const formatted = new Intl.NumberFormat("en-US", {
         style: "currency",
-        currency: "USD",
+        currency: "ETB",
       }).format(amount);
 
       return <div className="text-right font-medium">{formatted}</div>;
     },
   },
+  {
+    accessorKey: "date",
+    header: ({ column }) => (
+      <Button
+        variant="ghost"
+        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+      >
+        Regestered Date
+        <ArrowUpDown className="ml-2 h-4 w-4" />
+      </Button>
+    ),
+    cell: ({ row }) => {
+      const date = new Date(row.getValue("date"));
+
+      return (
+        <div className="text-sm text-muted-foreground">
+          {date.toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+          })}
+        </div>
+      );
+    },
+  },
+
   {
     id: "actions",
     cell: ({ row }) => {

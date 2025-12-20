@@ -16,6 +16,7 @@ import { Route as DashboardTableRouteImport } from './routes/dashboard/table'
 import { Route as DashboardSoondueRouteImport } from './routes/dashboard/soondue'
 import { Route as DashboardPastdueRouteImport } from './routes/dashboard/pastdue'
 import { Route as DashboardMembersRouteImport } from './routes/dashboard/members'
+import { Route as DashboardAddmemberRouteImport } from './routes/dashboard/addmember'
 import { Route as DashboardAccountRouteImport } from './routes/dashboard/account'
 
 const DashboardRoute = DashboardRouteImport.update({
@@ -53,6 +54,11 @@ const DashboardMembersRoute = DashboardMembersRouteImport.update({
   path: '/members',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardAddmemberRoute = DashboardAddmemberRouteImport.update({
+  id: '/addmember',
+  path: '/addmember',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardAccountRoute = DashboardAccountRouteImport.update({
   id: '/account',
   path: '/account',
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/dashboard/account': typeof DashboardAccountRoute
+  '/dashboard/addmember': typeof DashboardAddmemberRoute
   '/dashboard/members': typeof DashboardMembersRoute
   '/dashboard/pastdue': typeof DashboardPastdueRoute
   '/dashboard/soondue': typeof DashboardSoondueRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard/account': typeof DashboardAccountRoute
+  '/dashboard/addmember': typeof DashboardAddmemberRoute
   '/dashboard/members': typeof DashboardMembersRoute
   '/dashboard/pastdue': typeof DashboardPastdueRoute
   '/dashboard/soondue': typeof DashboardSoondueRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/dashboard/account': typeof DashboardAccountRoute
+  '/dashboard/addmember': typeof DashboardAddmemberRoute
   '/dashboard/members': typeof DashboardMembersRoute
   '/dashboard/pastdue': typeof DashboardPastdueRoute
   '/dashboard/soondue': typeof DashboardSoondueRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
     | '/'
     | '/dashboard'
     | '/dashboard/account'
+    | '/dashboard/addmember'
     | '/dashboard/members'
     | '/dashboard/pastdue'
     | '/dashboard/soondue'
@@ -104,6 +114,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/dashboard/account'
+    | '/dashboard/addmember'
     | '/dashboard/members'
     | '/dashboard/pastdue'
     | '/dashboard/soondue'
@@ -114,6 +125,7 @@ export interface FileRouteTypes {
     | '/'
     | '/dashboard'
     | '/dashboard/account'
+    | '/dashboard/addmember'
     | '/dashboard/members'
     | '/dashboard/pastdue'
     | '/dashboard/soondue'
@@ -177,6 +189,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardMembersRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/addmember': {
+      id: '/dashboard/addmember'
+      path: '/addmember'
+      fullPath: '/dashboard/addmember'
+      preLoaderRoute: typeof DashboardAddmemberRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/account': {
       id: '/dashboard/account'
       path: '/account'
@@ -189,6 +208,7 @@ declare module '@tanstack/react-router' {
 
 interface DashboardRouteChildren {
   DashboardAccountRoute: typeof DashboardAccountRoute
+  DashboardAddmemberRoute: typeof DashboardAddmemberRoute
   DashboardMembersRoute: typeof DashboardMembersRoute
   DashboardPastdueRoute: typeof DashboardPastdueRoute
   DashboardSoondueRoute: typeof DashboardSoondueRoute
@@ -198,6 +218,7 @@ interface DashboardRouteChildren {
 
 const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardAccountRoute: DashboardAccountRoute,
+  DashboardAddmemberRoute: DashboardAddmemberRoute,
   DashboardMembersRoute: DashboardMembersRoute,
   DashboardPastdueRoute: DashboardPastdueRoute,
   DashboardSoondueRoute: DashboardSoondueRoute,

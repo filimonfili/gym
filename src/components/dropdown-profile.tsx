@@ -35,7 +35,7 @@ const ProfileDropdown = ({ trigger, defaultOpen, align = "end" }: Props) => {
           <div className="relative">
             <Avatar className="size-10">
               <AvatarImage
-                src="https://t4.ftcdn.net/jpg/14/20/16/07/360_F_1420160780_FUWXCiVa6I1RCoglVLURchS0DvHHWYrq.jpg"
+                src="https://img.freepik.com/premium-photo/smiling-man-png-sticker-round-badge-transparent-background_53876-996829.jpg?semt=ais_hybrid&w=740&q=80"
                 alt="admin"
               />
               <AvatarFallback>AD</AvatarFallback>
