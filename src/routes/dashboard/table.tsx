@@ -1,6 +1,10 @@
 import { columns, Payment } from "../../components/table/columns";
 import { DataTable } from "../../components/table/data-table";
 import { createFileRoute } from "@tanstack/react-router";
+import { PlusIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Link } from "@tanstack/react-router";
+
 export const Route = createFileRoute("/dashboard/table")({
   component: DemoPage,
 });
@@ -136,8 +140,25 @@ export default async function DemoPage() {
   const data = await getData();
 
   return (
-    <div className="container mx-auto py-10">
-      <DataTable columns={columns} data={data} />
+    <div>
+      {/* Header actions */}
+      {/* Header actions */}
+      <div className="flex justify-end">
+        <div className="flex items-center gap-4">
+          <p className="mb-1 font-medium">Add Member</p>
+
+          <Link to="/dashboard/addmember">
+            <Button variant="outline" size="icon" className="rounded-full">
+              <PlusIcon />
+            </Button>
+          </Link>
+        </div>
+      </div>
+
+      {/* Table */}
+      <div className="container mx-auto py-10">
+        <DataTable columns={columns} data={data} />
+      </div>
     </div>
   );
 }

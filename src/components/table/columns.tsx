@@ -54,6 +54,23 @@ export const columns: ColumnDef<Payment>[] = [
       />
     ),
   },
+  {
+    accessorKey: "profileImage",
+    header: "Profile",
+    cell: ({ row }) => {
+      const image = row.getValue("profileImage") as string;
+
+      return (
+        <div className="flex items-center gap-2">
+          <img
+            src={image}
+            alt="Profile"
+            className="h-10 w-10 rounded-full object-cover border"
+          />
+        </div>
+      );
+    },
+  },
 
   {
     accessorKey: "name",
@@ -65,31 +82,11 @@ export const columns: ColumnDef<Payment>[] = [
   },
 
   {
-    accessorKey: "status",
-    header: "status",
-    cell: ({ row }) => {
-      const status = row.getValue("status") as string;
-      const statusClasses =
-        status === "blocked"
-          ? "bg-red-700 text-white"
-          : status === "soon blocked"
-            ? "bg-yellow-100 text-yellow-700"
-            : "bg-green-100 text-green-700";
-      return (
-        <div
-          className={`w-fit rounded-md px-2 py-1 text-sm font-medium ${statusClasses}`}
-        >
-          {status}
-        </div>
-      );
-    },
-  },
-
-  {
     accessorKey: "phone",
     header: ({ column }) => {
       return (
         <Button
+          className="-ml-4"
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
@@ -123,27 +120,9 @@ export const columns: ColumnDef<Payment>[] = [
       );
     },
   },
-
-  {
-    accessorKey: "profileImage",
-    header: "Profile",
-    cell: ({ row }) => {
-      const image = row.getValue("profileImage") as string;
-
-      return (
-        <div className="flex items-center gap-2">
-          <img
-            src={image}
-            alt="Profile"
-            className="h-10 w-10 rounded-full object-cover border"
-          />
-        </div>
-      );
-    },
-  },
   {
     accessorKey: "amount",
-    header: () => <div className="text-right">Amount</div>,
+    header: () => <div className="text-center ">Amount</div>,
     cell: ({ row }) => {
       const amount = parseFloat(row.getValue("amount"));
       const formatted = new Intl.NumberFormat("en-US", {
@@ -151,30 +130,51 @@ export const columns: ColumnDef<Payment>[] = [
         currency: "ETB",
       }).format(amount);
 
-      return <div className="text-right font-medium">{formatted}</div>;
+      return <div className="text-center font-medium ml-">{formatted}</div>;
     },
   },
   {
     accessorKey: "date",
     header: ({ column }) => (
       <Button
+        className="ml-20"
         variant="ghost"
         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
       >
-        Regestered Date
-        <ArrowUpDown className="ml-2 h-4 w-4" />
+        Regestered At
+        <ArrowUpDown className=" h-4 w-4" />
       </Button>
     ),
     cell: ({ row }) => {
       const date = new Date(row.getValue("date"));
 
       return (
-        <div className="text-sm text-muted-foreground">
+        <div className="text-sm text-muted-foreground text-center">
           {date.toLocaleDateString("en-GB", {
             day: "2-digit",
             month: "short",
             year: "numeric",
           })}
+        </div>
+      );
+    },
+  },
+  {
+    accessorKey: "status",
+    header: "status",
+    cell: ({ row }) => {
+      const status = row.getValue("status") as string;
+      const statusClasses =
+        status === "blocked"
+          ? "bg-red-700 text-white"
+          : status === "soon blocked"
+            ? "bg-yellow-100 text-yellow-700"
+            : "bg-green-100 text-green-700";
+      return (
+        <div
+          className={`w-fit rounded-md px-2 py-1 text-sm font-medium ${statusClasses}`}
+        >
+          {status}
         </div>
       );
     },

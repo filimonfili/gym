@@ -8,7 +8,6 @@ import {
   HashIcon,
   SettingsIcon,
   UsersIcon,
-  UserIcon,
   DollarSignIcon,
   MessageCircleCodeIcon,
   QrCodeIcon,
@@ -72,14 +71,7 @@ function Dashboard() {
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                  <SidebarMenuItem>
-                    <SidebarMenuButton asChild>
-                      <Link to="/dashboard/addmember">
-                        <UserIcon />
-                        <span>Add Member</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
+
                   <SidebarMenuItem>
                     <SidebarMenuButton asChild>
                       <Link to="/dashboard/soondue">
@@ -99,7 +91,7 @@ function Dashboard() {
                       </Link>
                     </SidebarMenuButton>
                     <SidebarMenuBadge className="bg-primary/10 rounded-full">
-                      3
+                      5
                     </SidebarMenuBadge>
                   </SidebarMenuItem>
                 </SidebarMenu>
