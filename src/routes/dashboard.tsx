@@ -1,4 +1,6 @@
 import { createFileRoute, Outlet, Link } from "@tanstack/react-router";
+import { ChartAreaInteractive } from "@/components/chart-area-interactive";
+import Table from "@/routes/dashboard/table";
 
 export const Route = createFileRoute("/dashboard")({ component: Dashboard });
 
@@ -33,10 +35,14 @@ import {
 import { ModeToggle } from "@/components/mode-toggle";
 import ProfileDropdown from "@/components/dropdown-profile";
 import { Avatar, AvatarFallback, AvatarImage } from "@radix-ui/react-avatar";
-import { ChartAreaInteractive } from "@/components/chart-area-interactive";
-import Table from "@/routes/dashboard/table";
+import { useRouterState } from "@tanstack/react-router";
 
 function Dashboard() {
+  const pathname = useRouterState({
+    select: (s) => s.location.pathname,
+  });
+
+  const isDashboardHome = pathname === "/dashboard";
   return (
     <div className="flex min-h-dvh w-full">
       <SidebarProvider>
@@ -204,19 +210,36 @@ function Dashboard() {
             </div>
           </header>
 
-          <main className="size-full flex-1 px-4 py-6 sm:px-6">
-            <Card className="h-full">
-              <CardContent className="h-full ">
+          <main className="size-full flex-1 px-4 py-6 sm:px-6 space-y-6">
+            {/* Child routes */}
+            <Card>
+              <CardContent>
                 <Outlet />
-                <div className="mx-auto w-full max-w-6xl mt-6 ">
-                  <ChartAreaInteractive />
-                </div>
               </CardContent>
-              <div className="container mx-auto py-10 w-full max-w-6xl">
-                <Table />
-              </div>
             </Card>
+
+            {/* Dashboard-only widgets */}
+            {isDashboardHome && (
+              <>
+                <Card>
+                  <CardContent>
+                    <div className="mx-auto w-full max-w-6xl">
+                      <ChartAreaInteractive />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardContent>
+                    <div className="container mx-auto py-10 w-full max-w-6xl">
+                      <Table />
+                    </div>
+                  </CardContent>
+                </Card>
+              </>
+            )}
           </main>
+
           <footer className="bg-card h-10 border-t px-4 sm:px-6">
             <div className="border-card-foreground/10 h-full ">
               copyright © 2025 Gym Management App design by Nexel Designs
