@@ -18,13 +18,17 @@ export const Route = createRootRoute({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "TanStack Start Starter",
+        title: "Gym X",
       },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
+      },
+      {
+        rel: "icon",
+        href: "https://framerusercontent.com/images/dIbufrGN0147wAbDQhPOQQ9XAyQ.png?width=700&height=696", // 👈 ADD THIS
       },
     ],
   }),
